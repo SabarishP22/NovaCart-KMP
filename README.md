@@ -28,13 +28,18 @@ It is deliberately built the way a production team would build it: layered archi
 
 ## Screenshots
 
-> Capture the app and drop the images into [`docs/screenshots/`](docs/screenshots), then uncomment the table below.
-
-<!--
-| Home | Product | Bag | Checkout | Tracking |
-|---|---|---|---|---|
-| ![](docs/screenshots/home.png) | ![](docs/screenshots/product.png) | ![](docs/screenshots/cart.png) | ![](docs/screenshots/checkout.png) | ![](docs/screenshots/tracking.png) |
--->
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.png" width="250" alt="Home"/><br/><b>Home</b></td>
+    <td align="center"><img src="docs/screenshots/product.png" width="250" alt="Product"/><br/><b>Product</b></td>
+    <td align="center"><img src="docs/screenshots/cart.png" width="250" alt="Bag"/><br/><b>Bag</b></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/categories.png" width="250" alt="Categories"/><br/><b>Categories</b></td>
+    <td align="center"><img src="docs/screenshots/wishlist.png" width="250" alt="Wishlist"/><br/><b>Wishlist</b></td>
+    <td align="center"><img src="docs/screenshots/profile.png" width="250" alt="Profile"/><br/><b>Profile</b></td>
+  </tr>
+</table>
 
 ## Features
 
@@ -285,7 +290,6 @@ NovaCart/
 ## Author
 
 **Sabarish P** — Android & Kotlin Multiplatform developer (Kotlin, Jetpack Compose, Compose Multiplatform).
-Open to freelance Android / KMP projects.
 
 ## License
 
