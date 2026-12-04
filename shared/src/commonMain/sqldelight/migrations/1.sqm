@@ -1,0 +1,21 @@
+-- Migrates schema version 1 (NovaCart 1.0) to version 2 (NovaCart 2.0).
+-- Existing carts, wishlists, addresses, orders and accounts are untouched.
+
+CREATE TABLE IF NOT EXISTS saved_item (
+    lineId TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    variantId TEXT NOT NULL,
+    savedAt INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS recently_viewed (
+    productId TEXT NOT NULL PRIMARY KEY,
+    viewedAt INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS product_review (
+    id TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    createdAt INTEGER NOT NULL,
+    payload TEXT NOT NULL
+);

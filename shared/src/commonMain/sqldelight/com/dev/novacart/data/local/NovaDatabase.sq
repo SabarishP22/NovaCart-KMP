@@ -1,0 +1,141 @@
+CREATE TABLE cart_item (
+    lineId TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    variantId TEXT NOT NULL,
+    quantity INTEGER NOT NULL
+);
+
+selectCart:
+SELECT lineId, productId, variantId, quantity FROM cart_item;
+
+upsertCart:
+INSERT OR REPLACE INTO cart_item(lineId, productId, variantId, quantity)
+VALUES (:lineId, :productId, :variantId, :quantity);
+
+deleteCartLine:
+DELETE FROM cart_item WHERE lineId = :lineId;
+
+clearCart:
+DELETE FROM cart_item;
+
+CREATE TABLE wishlist_item (
+    productId TEXT NOT NULL PRIMARY KEY,
+    addedAt INTEGER NOT NULL
+);
+
+selectWishlist:
+SELECT productId, addedAt FROM wishlist_item ORDER BY addedAt DESC;
+
+upsertWishlist:
+INSERT OR REPLACE INTO wishlist_item(productId, addedAt) VALUES (:productId, :addedAt);
+
+deleteWishlist:
+DELETE FROM wishlist_item WHERE productId = :productId;
+
+CREATE TABLE saved_address (
+    id TEXT NOT NULL PRIMARY KEY,
+    payload TEXT NOT NULL
+);
+
+selectAddresses:
+SELECT id, payload FROM saved_address;
+
+upsertAddress:
+INSERT OR REPLACE INTO saved_address(id, payload) VALUES (:id, :payload);
+
+deleteAddress:
+DELETE FROM saved_address WHERE id = :id;
+
+CREATE TABLE customer_order (
+    id TEXT NOT NULL PRIMARY KEY,
+    placedAt INTEGER NOT NULL,
+    payload TEXT NOT NULL
+);
+
+selectOrders:
+SELECT id, placedAt, payload FROM customer_order ORDER BY placedAt DESC;
+
+selectOrder:
+SELECT payload FROM customer_order WHERE id = :id;
+
+insertOrder:
+INSERT INTO customer_order(id, placedAt, payload) VALUES (:id, :placedAt, :payload);
+
+CREATE TABLE user_account (
+    id TEXT NOT NULL PRIMARY KEY,
+    email TEXT NOT NULL,
+    payload TEXT NOT NULL
+);
+
+selectAccountByEmail:
+SELECT id, email, payload FROM user_account WHERE email = :email;
+
+selectAccountById:
+SELECT id, email, payload FROM user_account WHERE id = :id;
+
+upsertAccount:
+INSERT OR REPLACE INTO user_account(id, email, payload) VALUES (:id, :email, :payload);
+
+CREATE TABLE app_pref (
+    key TEXT NOT NULL PRIMARY KEY,
+    value TEXT NOT NULL
+);
+
+selectPref:
+SELECT value FROM app_pref WHERE key = :key;
+
+upsertPref:
+INSERT OR REPLACE INTO app_pref(key, value) VALUES (:key, :value);
+
+updateOrder:
+UPDATE customer_order SET payload = :payload WHERE id = :id;
+
+-- Added in schema version 2 (see migrations/1.sqm).
+
+CREATE TABLE saved_item (
+    lineId TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    variantId TEXT NOT NULL,
+    savedAt INTEGER NOT NULL
+);
+
+selectSaved:
+SELECT lineId, productId, variantId, savedAt FROM saved_item ORDER BY savedAt DESC;
+
+upsertSaved:
+INSERT OR REPLACE INTO saved_item(lineId, productId, variantId, savedAt) VALUES (:lineId, :productId, :variantId, :savedAt);
+
+deleteSaved:
+DELETE FROM saved_item WHERE lineId = :lineId;
+
+CREATE TABLE recently_viewed (
+    productId TEXT NOT NULL PRIMARY KEY,
+    viewedAt INTEGER NOT NULL
+);
+
+selectRecentlyViewed:
+SELECT productId FROM recently_viewed ORDER BY viewedAt DESC;
+
+upsertRecentlyViewed:
+INSERT OR REPLACE INTO recently_viewed(productId, viewedAt) VALUES (:productId, :viewedAt);
+
+trimRecentlyViewed:
+DELETE FROM recently_viewed WHERE productId NOT IN (
+    SELECT productId FROM recently_viewed ORDER BY viewedAt DESC LIMIT :keep
+);
+
+clearRecentlyViewed:
+DELETE FROM recently_viewed;
+
+CREATE TABLE product_review (
+    id TEXT NOT NULL PRIMARY KEY,
+    productId TEXT NOT NULL,
+    createdAt INTEGER NOT NULL,
+    payload TEXT NOT NULL
+);
+
+selectReviews:
+SELECT payload FROM product_review ORDER BY createdAt DESC;
+
+insertReview:
+INSERT OR REPLACE INTO product_review(id, productId, createdAt, payload) VALUES (:id, :productId, :createdAt, :payload);
