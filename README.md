@@ -28,18 +28,15 @@ It is deliberately built the way a production team would build it: layered archi
 
 ## Screenshots
 
-<table>
-  <tr>
-    <td align="center"><img src="docs/screenshots/home.png" width="250" alt="Home"/><br/><b>Home</b></td>
-    <td align="center"><img src="docs/screenshots/product.png" width="250" alt="Product"/><br/><b>Product</b></td>
-    <td align="center"><img src="docs/screenshots/cart.png" width="250" alt="Bag"/><br/><b>Bag</b></td>
-  </tr>
-  <tr>
-    <td align="center"><img src="docs/screenshots/categories.png" width="250" alt="Categories"/><br/><b>Categories</b></td>
-    <td align="center"><img src="docs/screenshots/wishlist.png" width="250" alt="Wishlist"/><br/><b>Wishlist</b></td>
-    <td align="center"><img src="docs/screenshots/profile.png" width="250" alt="Profile"/><br/><b>Profile</b></td>
-  </tr>
-</table>
+
+<img width="1220" height="2712" alt="wishlist" src="https://github.com/user-attachments/assets/f7b26e6b-cbf4-4ebd-b4ea-48cf39287341" />
+<img width="1220" height="2712" alt="profile" src="https://github.com/user-attachments/assets/9d35c995-0555-43e1-a760-b1c2397e3236" />
+<img width="1220" height="2712" alt="product" src="https://github.com/user-attachments/assets/87cb0c82-2a7d-4ee4-9e15-7215631482a3" />
+<img width="1220" height="2712" alt="home" src="https://github.com/user-attachments/assets/ce02a7d2-7779-4fb9-910b-3ffae02a40c3" />
+<img width="1220" height="2712" alt="categories" src="https://github.com/user-attachments/assets/72f13ba2-3d31-4d04-bc94-f898c28a7e27" />
+<img width="1220" height="2712" alt="cart" src="https://github.com/user-attachments/assets/7460b981-41e2-437b-b537-969012a55a9d" />
+
+
 
 ## Features
 
