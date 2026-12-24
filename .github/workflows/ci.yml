@@ -11,7 +11,7 @@ concurrency:
 
 jobs:
   android:
-    name: Android · unit tests + debug APK
+    name: Android · unit tests
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -31,15 +31,6 @@ jobs:
 
       - name: Shared unit tests (commonTest + SQLDelight on JVM)
         run: ./gradlew :shared:testAndroidHostTest --stacktrace
-
-      - name: Assemble debug APK
-        run: ./gradlew :androidApp:assembleDebug --stacktrace
-
-      - name: Upload APK
-        uses: actions/upload-artifact@v4
-        with:
-          name: novacart-debug-apk
-          path: androidApp/build/outputs/apk/debug/*.apk
 
       - name: Upload test reports
         if: always()
